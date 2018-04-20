@@ -1,6 +1,6 @@
 This is the Princeton Blade Element Momentum (or _pbem_) code documentation/wiki page. It has details on how the _pbem_ code works and how you can use it!
 
-# The `pbem` Basics
+# The _pbem_ Basics
 
 _Pbem_ is implemented in Matlab via a class environment. This allows for ease of use, quick manipulation of run parameters, and seamless updates. 
 
