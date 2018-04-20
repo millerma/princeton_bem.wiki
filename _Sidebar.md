@@ -1,2 +1,5 @@
-The pbem Basics
-Some other stuff
+# [_pbem_ Home](https://github.com/millerma/princeton_bem/) 
+## [The _pbem_ Basics](https://github.com/millerma/princeton_bem/wiki/The-pbem-Basics)
+## [Running a Simulation](https://github.com/millerma/princeton_bem/wiki/Running-a-Simulation)
+## [Batch Running](https://github.com/millerma/princeton_bem/wiki/Batch-Running)
+## [How to Plot Output](https://github.com/millerma/princeton_bem/wiki/How-To-Plot-Output)
