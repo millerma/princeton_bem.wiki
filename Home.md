@@ -1,14 +1,14 @@
 This is the Princeton Blade Element Momentum (or _pbem_) code documentation/wiki page. It has details on how the _pbem_ code works and how you can use it!
 
-# The _pbem_ Basics
+# [The _pbem_ Basics](https://github.com/millerma/princeton_bem/wiki/The-pbem-Basics)
 
 _Pbem_ is implemented in Matlab via a class environment. This allows for ease of use, quick manipulation of run parameters, and seamless updates. 
 
-You can find out more about the features availble in _pbem_ in this introduction here.
+You can find out more about the features availble in _pbem_ [in this introduction here](https://github.com/millerma/princeton_bem/wiki/The-pbem-Basics).
 
 The class description is available here
 
-# Running a _pbem_ simulation
+# [Running a _pbem_ simulation](https://github.com/millerma/princeton_bem/wiki/Running-a-Simulation)
 Here you can find out the basics of how to run a simulation with a few simple commands. 
 
 ## Simulate a single or range of fixed Tip Speed Ratios
@@ -17,10 +17,10 @@ Good for a quick simulation, the run parameters can be varied to include a singl
 ## Importing Experimental Run Conditions
 Need to match some experimental data? This how-to explains the use of the import_exp function
 
-# Batch running BEM simulations
+# [Batch running BEM simulations](https://github.com/millerma/princeton_bem/wiki/Batch-Running)
 Need to run a lot of different conditions? Well now you can do it with ease!
 
-# Plotting and Interpreting Results
+# [Plotting and Interpreting Results](https://github.com/millerma/princeton_bem/wiki/How-To-Plot-Output)
 This section covers how to quickly plot and view output of the pbem code.
 
 # Future Section
