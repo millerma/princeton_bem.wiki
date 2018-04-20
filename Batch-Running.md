@@ -1,0 +1,1 @@
+Future updates to pbem will have the ability to run batches of simulations for different run parameters. This involves more careful data handling than the current code allows for.
