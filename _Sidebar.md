@@ -1,4 +1,4 @@
-# [_pbem_ Home](https://github.com/millerma/princeton_bem/) 
+# [_pbem_ Home](https://github.com/millerma/princeton_bem/wiki) 
 ## [The _pbem_ Basics](https://github.com/millerma/princeton_bem/wiki/The-pbem-Basics)
 ## [Running a Simulation](https://github.com/millerma/princeton_bem/wiki/Running-a-Simulation)
 ## [Batch Running](https://github.com/millerma/princeton_bem/wiki/Batch-Running)
