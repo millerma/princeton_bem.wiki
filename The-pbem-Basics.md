@@ -1,16 +1,16 @@
-_Pbem_ was created as a straightforward tool for predicting wind turbine model performance under a variety of inflow conditions. The code was primarily developed for running experiments in a pressurized, dry-air environment. Simple modification of the code allows one to use a variety of working fluids (i.e. water or SF6). However, this tutorial and the code it references will primarily deal with atmospheric or compressed air. 
+_Pbem_ was created as a straightforward `Matlab`-based tool for predicting wind turbine model performance under a variety of inflow conditions. The code was primarily developed for running experiments in a pressurized, dry-air environment. Simple modification of the code allows one to use a variety of working fluids (i.e. water or SF6). However, this tutorial and the code it references will primarily deal with atmospheric or compressed air. 
 
 In an effort to reduce code complexity, the current version of pbem uses the most simple implementation of the Blade Element Momentum (BEM) which gave reasonable results. For a complete overview of the inner-workings of BEM, the reader is referred to the numerous excellent texts available on wind turbine aerodynamics. 
 
 The main benefits of _pbem_ revolve around inclusion Reynolds number or scale effects on sectional airfoil performance. This is absolutely essential for experiments performed in a pressurized environment where the chord Reynolds number of a model can easily vary across an entire decade of Re_c. 
 
-Currently the BEM code is implemented via the method outlined in _The Aerodynamics of Wind Turbines_ (Hansen, 2015), this being the most straightforward method. However, it has been shown that convergence is not always guaranteed, and future updates may include more robust methods such as that proposed by _Ning_ _(2013)_. The consequence of this is that _pbem_ may not converge for certain rotor geometries (although experience has shown that this is a rare case, typically brought on by to few blade elements or elements which are very close to the blade tip). This point is discussed in more detail later.
+Currently the BEM solver is implemented via the method outlined in _The Aerodynamics of Wind Turbines_ (Hansen, 2015), this being the most straightforward method. However, it has been shown that convergence is not always guaranteed, and future updates may include more robust methods such as that proposed by _Ning_ _(2013)_. The consequence of this is that _pbem_ may not converge for certain rotor geometries (although experience has shown that this is a rare case, typically brought on by to few blade elements or elements which are very close to the blade tip). This point is discussed in more detail later.
 
 ***
 
 ## Setting up a _pbem_ run
 
-The first step to run _pbem_ is downloading the repository, which may be found here: [_pbem_ repository](https://github.com/millerma/princeton_bem). It is suggested to add the entire repository to the <Matlab> path or else the user will need to edit the individual folder and file locations within `pbem_cls.m` and `pbem_solver.m`.
+The first step to run _pbem_ is downloading the repository, which may be found here: [_pbem_ repository](https://github.com/millerma/princeton_bem). It is suggested to add the entire repository to the `Matlab` path or else the user will need to edit the individual folder and file locations within `pbem_cls.m` and `pbem_solver.m`.
 
 As downloaded, the repository includes various example rotor geometries as well as some sample airfoil data. The setup of the rotor geometry file follows the following convention given by column number:
 
