@@ -12,7 +12,7 @@ Currently the BEM solver is implemented via that outlined in _The Aerodynamics o
 
 The first step to run _pbem_ is downloading the repository, which may be found here: [_pbem_ repository](https://github.com/millerma/princeton_bem). It is suggested to add the entire repository to the `Matlab` path or else the user will need to edit the individual folder and file locations within `pbem_cls.m` and `pbem_solver.m`.
 
-As downloaded, the repository includes various example rotor geometries as well as some sample airfoil data. The setup of the rotor geometry file follows the following convention given by column number:
+As downloaded, the repository includes various example rotor geometries as well as some sample airfoil data. The setup of the rotor geometry file follows a convention given by column number (the first row is always a header):
 
 1. The first column is the radial locations of blade elements on the rotor, in meters. Two notes here:
 * The solver will find the blade loadings at each radial station given. The exception is at the final radial station which is considered to be the geometrical end of the rotor. At this single station, the loads are set to 0. This means that if more resolution is desired near the tip, additional radial stations should be added before the final point. The purpose of this methodology is to keep any confusion about element vs geometrical stations to a minimum, as more elements can always be added to the rotor file and solved over. 
