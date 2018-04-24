@@ -22,7 +22,7 @@ As downloaded, the repository includes various example rotor geometries as well 
 
 4. Finally, column 4 is the corresponding airfoil for each element. Note that a folder containing the lift and drag polars for each airfoil section must be created in the proper directory before running a simulation.
 
-Once the rotor geometry file is set-up and saved in the _\BEM_ _Models\_ folder, loading into the `Matlab` workspace is easily accomplished with the following commands:
+Once the rotor geometry file is set-up and saved in the _\BEM_  _Models_ folder, loading into the `Matlab` workspace is easily accomplished with the following commands:
 
 `rt = pbem_cls`
 
