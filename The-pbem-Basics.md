@@ -2,7 +2,7 @@ _Pbem_ was created as a straightforward `Matlab`-based tool for predicting wind 
 
 In an effort to reduce code complexity, the current version of pbem uses the most simple implementation of the Blade Element Momentum (BEM) which gave reasonable results. For a complete overview of the inner-workings of BEM, the reader is referred to the numerous excellent texts available on wind turbine aerodynamics. 
 
-The main benefits of _pbem_ revolve around inclusion of Reynolds number or scale effects on sectional airfoil performance. This is absolutely essential for experiments performed in a pressurized environment where the chord Reynolds number of a model can easily vary across an entire decade of Re_c. 
+The main benefits of _pbem_ revolve around inclusion of Reynolds number or scale effects on sectional airfoil performance. This is absolutely essential for experiments performed in a pressurized environment where the chord Reynolds number of a model can easily vary across an entire decade, depending on the specific run conditions. 
 
 Currently the BEM solver is implemented via the method outlined in _The Aerodynamics of Wind Turbines_ (Hansen, 2015), this being the most straightforward method. However, it has been shown that convergence is not always guaranteed, and future updates may include more robust methods such as that proposed by _Ning_ _(2013)_. The consequence of this is that _pbem_ may not converge for certain rotor geometries (although experience has shown that this is a rare case, typically brought on by to few blade elements or elements which are very close to the blade tip). This point is discussed in more detail later.
 
