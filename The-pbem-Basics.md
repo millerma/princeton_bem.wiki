@@ -15,16 +15,16 @@ The first step to run _pbem_ is downloading the repository, which may be found h
 As downloaded, the repository includes various example rotor geometries as well as some sample airfoil data. The setup of the rotor geometry file follows a convention given by column number (the first row is always a header):
 
 1. The first column is the radial locations of blade elements on the rotor, in meters. Two notes here:
-* The solver will find the blade loadings at each radial station given. The exception is at the final radial station which is considered to be the geometrical end of the rotor. At this single station, the loads are set to 0. This means that if more resolution is desired near the tip, additional radial stations should be added before the final point. The purpose of this methodology is to keep any confusion about element vs geometrical stations to a minimum, as more elements can always be added to the rotor file and solved over. 
-* It is recommended that 15+ elements be used for an individual rotor. Solutions of the normal and tangential blade loads have been seen to converge at 15 elements and above (conversely, running a 50 element simulation can be done but generally will not improve the accuracy of the integrated load by a significant amount).
+* The solver will find the blade loads at each radial station given. The exception is at the final radial station (i.e. bottom-most row) which is considered to be the geometrical end of the rotor. At this single station, the loads are set to 0. This means that if more resolution is desired near the tip, additional radial stations should be added before the final point. The purpose of this methodology is to keep any confusion about element vs geometrical stations to a minimum, as more elements can always be added to the rotor file and solved over. 
+* It is recommended that 15+ elements be used for an individual rotor. Solutions of the normal and tangential blade loads have been seen to converge when using 15 elements or above (conversely, running a 50 element simulation can be done but generally will not improve the accuracy of the integrated load by a significant amount).
 
-2. Column 2 contains the chord length (in meters) for each blade element of (1)
+2. Column 2 contains the chord length (in meters) for each blade element at the locations in (1)
 
-3. Column 3 is the local twist angle (in degrees) relative to the rotor blade of each blade element of (1)
+3. Column 3 is the local twist angle (in degrees) relative to the rotor blade of each blade element at the locations in (1)
 
 4. Finally, column 4 is the corresponding airfoil for each element. Note that a folder containing the lift and drag polars for each airfoil section must be created in the proper directory before running a simulation.
 
-Once the rotor geometry file is set-up and saved in the _\BEM_  _Models_ folder, loading into the `Matlab` workspace is easily accomplished with the following commands:
+Once the rotor geometry file is set-up and saved in the _\BEM Models_ folder, loading into the `Matlab` workspace is easily accomplished with the following commands:
 
 `rt = pbem_cls`
 
