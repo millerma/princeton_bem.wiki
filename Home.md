@@ -1,4 +1,9 @@
-This is the Princeton Blade Element Momentum (or _pbem_) code documentation/wiki page. It has details on how the _pbem_ code works and how you can use it!
+This is the Princeton Blade Element Momentum (or _pbem_) code documentation/wiki page. It has details on how the _pbem_ code works and how you can use it! This solver has the following features which make it attractive to those performing model-scale experiments on wind turbines:
+
+* Incorporates Blade Reynolds number dependency of airfoil data via table lookup
+* Corrections for both tip loss (Prandtl) and wake state (Glauert)
+* Simple input geometry format
+* Plotting and analysis tools for processing results
 
 # The _pbem_ Basics
 
