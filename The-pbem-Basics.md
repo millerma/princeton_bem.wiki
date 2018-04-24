@@ -32,18 +32,18 @@ At which point the user will be prompted to choose one of the available rotor ge
 
 Run conditions can easily be specified by using the following commands:
 
-`rt.pitch = 0` is the collective rotor pitch, defined as positive from the rotor plane into the flow.
-`rt.nb    = 0` is the number of blades of the rotor.
-`rt.T     = 0` is the air temperature during a run (in degrees Celsius).
-`rt.P     = 0` is the static pressure (in Pascals gage)
-`rt.TSR   = 0` is either a single value or array of desired Tip Speed Ratios for the run
+* `rt.pitch = 0` is the collective rotor pitch, defined as positive from the rotor plane into the flow.
+* `rt.nb    = 0` is the number of blades of the rotor.
+* `rt.T     = 0` is the air temperature during a run (in degrees Celsius).
+* `rt.P     = 0` is the static pressure (in Pascals gage)
+* `rt.TSR   = 0` is either a single value or array of desired Tip Speed Ratios for the run
 
 **Note that except for `rt.TSR` all other adjustable variables must be single values!**
 where the user may replace the `0` value with the desired run condition.
 
 The other parameters in the `rt` object are the name of the rotor in `rt.name`, the folder location of the rotor geometry file in `rotor_folder` and a structure of plot options `popt` with `rt.popt.lw` corresponding to the line-width and `rt.popt.fsize` the font size.
 
-The loaded rotor geometry can be quickly checked by using the command `hp = rotor_plot(rt);` which generates a quick preview of the chord and twist schedule as a function of radius along with a uitable with the section details. `hp` is the handle of the newly created figure and may be left out if desired.
+The loaded rotor geometry can be quickly checked by using the command `hp = rotor_plot(rt);` which generates a preview of the chord and twist schedule as a function of radius along with a uitable with the section details. `hp` is the handle of the newly created figure and may be left out if desired.
 
 ## Running _pbem_ and plotting the output
 
