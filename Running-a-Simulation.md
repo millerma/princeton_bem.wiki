@@ -20,28 +20,46 @@ Once the rotor geometry file is set-up and saved in the _\BEM Models_ folder, lo
 
 At which point the user will be prompted to choose one of the available rotor geometry files from the directory by entering the index of the displayed file. Once an index is entered, the class file automagically loads in the rotor geometry to the `rt` object. From this point on, all associated run conditions and results will be tied to this class object.
 
-Run conditions can easily be specified by using the following commands:
+### Setting the run conditions
 
-* `rt.pitch = 0` is the collective rotor pitch, defined as positive from the rotor plane into the flow.
-* `rt.nb    = 0` is the number of blades of the rotor.
-* `rt.T     = 0` is the air temperature during a run (in degrees Celsius).
-* `rt.P     = 0` is the static pressure (in Pascals gage)
-* `rt.TSR   = 0` is either a single value or array of desired Tip Speed Ratios for the run
+Run conditions (or inputs to the solver) are stored in a structure `runcon`. Multiple runs for the same rotor can be saved by increment the index of the array (i.e. `rt.runcon(3)` would be the 3rd saved set of run conditions).
+
+To set run conditions, simply use the following:
+
+`rt = rt.runsetup`
+
+which will prompt you to overwrite or enter a new set of run conditions.
+
+Alternatively, the user can enter run conditions directly via the following commands:
+
+* `rt.runcon(X).pitch = 0` is the collective rotor pitch, defined as positive from the rotor plane into the flow.
+* `rt.runcon.nb    = 0` is the number of blades of the rotor.
+* `rt.runcon.T     = 0` is the air temperature during a run (in degrees Celsius).
+* `rt.runcon.P     = 0` is the static pressure (in Pascals gage)
+* `rt.runcon.TSR   = 0` is either a single value or array of desired Tip Speed Ratios for the run
 
 **Note that except for `rt.TSR` all other adjustable variables must be single values!**
 where the user may replace the `0` value with the desired run condition.
 
-The other parameters in the `rt` object are the name of the rotor in `rt.name`, the folder location of the rotor geometry file in `rotor_folder` and a structure of plot options `popt` with `rt.popt.lw` corresponding to the line-width and `rt.popt.fsize` the font size.
+## Running _pbem_ and plotting the output
+
+Once the `rt` object has been created, and run conditions have been defined as above, running a simulation can be accomplished via:
+
+`rt = rt.run_pbem;`
+
+The user is prompted to enter the index of the desired run conditions. The solver will run and output saved automatically to two new structures, `bemd` and `bld`. Both of these structures are tied via the index to the run conditions (i.e. `rt.bemd(3)` and `rt.bld(3)` are linked to `rt.runcon(3)`. 
+
+`bemd` is a struct containing the global results of the simulation, things such as power coefficient and forces/moments.
+
+`bld` is the blade-level results structure, where results can be plotted as a function of radius. Each column corresponds to the individual run condition (every entry in `bemd`). Each row is a radial section of the blade, with the first entry corresponding to the blade element specified nearest the hub, and increasing towards the tip.
+
+### Miscellany
+
+Other parameters in the `rt` object are have to do with file locations and various plot details. These are the name of the rotor in `rt.name`, the folder location of the rotor geometry file in `rotor_folder` and a structure of plot options `popt` with `rt.popt.lw` corresponding to the line-width and `rt.popt.fsize` the font size.
 
 The loaded rotor geometry can be quickly checked by using the command `hp = rotor_plot(rt);` which generates a preview of the chord and twist schedule as a function of radius along with a uitable with the section details. `hp` is the handle of the newly created figure and may be left out if desired.
 
-## Running _pbem_ and plotting the output
-
-Once the `rt` object has been created, running a simulation can be accomplished via:
-
-`[bemd, bld] = run_pbem(rt);`
-
-where `bemd` is a data structure containing the global performance of the wind turbine simulation and `bld` is a multi-dimensional struct with the blade-level results. 
+### Plotting the Results
 
 Plotting the global results is performed via:
 
